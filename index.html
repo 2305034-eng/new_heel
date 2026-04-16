@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Shopping Cart</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; padding: 20px; gap: 40px; }
+        .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; width: 60%; }
+        .product-card { border: 1px solid #ccc; padding: 15px; text-align: center; border-radius: 8px; }
+        .product-card h3 { margin: 10px 0; }
+        .price { font-weight: bold; color: #2c3e50; }
+        button { background: #27ae60; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; margin-top: 10px; }
+        button:hover { background: #219150; }
+        .cart-container { width: 35%; border-left: 2px solid #eee; padding-left: 20px; }
+        #cart-items { list-style: none; padding: 0; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .total-section { font-size: 1.2em; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="products">
+    <div class="product-card">
+        <h3>Laptop</h3>
+        <p class="price">$999</p>
+        <button onclick="addToCart('Laptop', 999)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <h3>Smartphone</h3>
+        <p class="price">$699</p>
+        <button onclick="addToCart('Smartphone', 699)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <h3>Headphones</h3>
+        <p class="price">$199</p>
+        <button onclick="addToCart('Headphones', 199)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <h3>Smartwatch</h3>
+        <p class="price">$249</p>
+        <button onclick="addToCart('Smartwatch', 249)">Add to Cart</button>
+    </div>
+</div>
+
+<div class="cart-container">
+    <h2>Your Cart</h2>
+    <ul id="cart-items">
+        <li>Cart is empty</li>
+    </ul>
+    <div class="total-section">
+        Total: $<span id="cart-total">0</span>
+    </div>
+</div>
+
+<script>
+    let cart = [];
+
+    function addToCart(name, price) {
+        // Check if item already exists in cart
+        const existingItem = cart.find(item => item.name === name);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({ name, price, quantity: 1 });
+        }
+        updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+        const cartList = document.getElementById('cart-items');
+        const totalDisplay = document.getElementById('cart-total');
+        
+        cartList.innerHTML = '';
+        let total = 0;
+
+        if (cart.length === 0) {
+            cartList.innerHTML = '<li>Cart is empty</li>';
+        } else {
+            cart.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'cart-item';
+                li.innerHTML = `
+                    <span>${item.name} (x${item.quantity})</span>
+                    <span>$${item.price * item.quantity}</span>
+                `;
+                cartList.appendChild(li);
+                total += item.price * item.quantity;
+            });
+        }
+        
+        totalDisplay.innerText = total.toLocaleString(); // Update the total price
+    }
+</script>
+
+</body>
+</html>
